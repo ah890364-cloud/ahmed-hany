@@ -178,9 +178,18 @@
   .chart svg{display:block;width:100%;height:auto;overflow:visible}
   .chart-line{stroke-dasharray:360;stroke-dashoffset:0}
   .js .chart-line{stroke-dashoffset:360;animation:draw 1.9s .35s cubic-bezier(.2,.7,.2,1) forwards}
-  .js .chart-arrow{opacity:0;animation:arrowIn .45s 2.05s ease-out forwards}
+  .chart-ticks{opacity:0}
+  .js .chart-ticks{animation:fadeIn .9s 1.5s ease-out forwards}
+  .chart-flow{stroke:#F7E6B8;stroke-width:1.9;stroke-linecap:round;stroke-dasharray:16 344;stroke-dashoffset:360;opacity:0}
+  .js .chart-flow{animation:flow 5.4s 2.1s linear infinite, fadeFlow .7s 2.1s ease-out forwards}
+  .chart-arrow{transform-box:fill-box;transform-origin:50% 60%}
+  .js .chart-arrow{opacity:0;animation:arrowIn .45s 2.05s ease-out forwards, arrowPulse 3.4s 2.6s ease-in-out infinite}
   @keyframes draw{to{stroke-dashoffset:0}}
   @keyframes arrowIn{to{opacity:1}}
+  @keyframes fadeIn{to{opacity:1}}
+  @keyframes flow{from{stroke-dashoffset:360}to{stroke-dashoffset:0}}
+  @keyframes fadeFlow{to{opacity:.8}}
+  @keyframes arrowPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.16)}}
   .stats{
     display:grid;grid-template-columns:repeat(3,1fr);
     margin-top:clamp(34px,7vw,56px);padding-top:20px;border-top:1px solid var(--line);
@@ -362,6 +371,8 @@
     .orb{will-change:auto}
     .js .chart-line{stroke-dashoffset:0;animation:none}
     .js .chart-arrow{opacity:1;animation:none}
+    .chart-ticks{opacity:1;animation:none}
+    .chart-flow{display:none}
   }
 </style>
 </head>
@@ -420,7 +431,9 @@
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
+        <path class="chart-ticks" d="M4 88v-7M46 88v-7M84 88v-7M120 88v-7M156 88v-7M194 88v-7M230 88v-7M268 88v-7M306 88v-7M334 88v-7" stroke="#D3A73C" stroke-width="1.5" stroke-opacity=".7" stroke-linecap="round"/>
         <path class="chart-line" d="M4 78 L46 70 L84 73 L120 58 L156 62 L194 45 L230 49 L268 31 L306 24 L334 10" stroke="url(#lg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>
+        <path class="chart-flow" d="M4 78 L46 70 L84 73 L120 58 L156 62 L194 45 L230 49 L268 31 L306 24 L334 10"/>
         <path class="chart-arrow" d="M325 12.5 L335 9.5 L329 19" stroke="#F1DA9F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
@@ -620,7 +633,9 @@
         a: Math.random()*0.55 + 0.18,
         tw: Math.random()*Math.PI*2,
         ts: Math.random()*0.8 + 0.25,
-        sp: Math.random()*0.35 + 0.10
+        sp: Math.random()*4.5 + 4.0,
+        sway: Math.random()*5 + 4,
+        ph: Math.random()*Math.PI*2
       });
     }
   }
@@ -658,9 +673,12 @@
     for(var i=0;i<stars.length;i++){
       var s = stars[i];
       if(!still){
-        s.y += s.sp*dt;
+        s.y -= s.sp*dt;
         s.tw += s.ts*dt;
-        if(s.y > H + 2){ s.y = -2; s.x = Math.random()*W; }
+        s.x += Math.sin(s.tw*0.9 + s.ph) * s.sway * dt;
+        if(s.y < -2){ s.y = H + 2; s.x = Math.random()*W; }
+        if(s.x < -4){ s.x = W + 4; }
+        else if(s.x > W + 4){ s.x = -4; }
       }
       var a = still ? s.a : s.a * (0.62 + 0.38*Math.sin(s.tw));
       ctx.globalAlpha = a;
