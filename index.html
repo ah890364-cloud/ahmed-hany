@@ -287,6 +287,12 @@ footer{background:#2A0610;color:#CDBBB2;padding:60px 24px 30px;border-top:1px so
 }
 
 
+h1{line-height:1.45}
+.svc-hero h1{line-height:1.4}
+/* the taller line box adds ~55px, which pushed the two hero buttons just under the
+   fold on a short laptop window; give the hero its room back there and nowhere else */
+@media (min-width:901px) and (max-height:820px){.hero{padding-top:112px;padding-bottom:12px}}
+
 </style>
 </head>
 <body>
