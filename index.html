@@ -221,6 +221,24 @@
     background:var(--gold);opacity:.85;
   }
 
+  /* experience cards */
+  .exp{display:grid;gap:16px}
+  .exp-card{
+    position:relative;padding:26px 22px 24px;border-radius:16px;
+    border:1px solid rgba(211,167,60,.26);
+    background:linear-gradient(180deg,rgba(255,248,244,.05),rgba(255,248,244,.014));
+    box-shadow:0 12px 32px rgba(0,0,0,.18);
+  }
+  .exp-card::before{
+    content:"";position:absolute;inset-inline-start:22px;top:0;width:44px;height:2px;
+    border-radius:2px;background:var(--gold);box-shadow:0 0 16px rgba(201,162,39,.5);
+  }
+  .exp-card h3{
+    margin:8px 0 10px;font-size:clamp(18px,4.6vw,21px);font-weight:700;
+    color:var(--gold-soft);line-height:1.5;
+  }
+  .exp-card p{margin:0;font-size:clamp(15.5px,4.1vw,17px);line-height:1.85;color:var(--body)}
+
   /* services */
   .svc{border-top:1px solid var(--line)}
   .svc-item{padding:24px 0;border-bottom:1px solid var(--line)}
@@ -324,6 +342,8 @@
   }
   @media (min-width:860px){
     body{font-size:18px}
+    .exp{grid-template-columns:1fr 1fr;gap:20px}
+    .exp-card{padding:30px 26px 28px}
     .wrap{padding:0 48px}
     .svc-item{
       display:grid;grid-template-columns:minmax(240px,320px) 1fr;
@@ -425,6 +445,20 @@
       <li>التفاوض وتقفيل البيع مع العميل.</li>
       <li>خلفية عملية في التشطيب وجودة التنفيذ العقاري، ودي أساس طريقتي في التسعير.</li>
     </ul>
+  </section>
+
+  <section class="sec reveal" id="exp">
+    <div class="sec-head"><i aria-hidden="true"></i><h2>الخبرة</h2></div>
+    <div class="exp">
+      <div class="exp-card">
+        <h3>خبرة عملية</h3>
+        <p>١٣ سنة في السوق العقاري المصري. بدأت من مبيعات الوحدات وإدارة المعارض، وبعدها قدت فرق بيع في شركات تطوير، ودلوقتي بستخدم نفس الخبرة في تسويق المشاريع.</p>
+      </div>
+      <div class="exp-card">
+        <h3>خبرة دراسية</h3>
+        <p>كورسات في التسويق وإدارة المشاريع والميديا بايرنج. يعني اللي بطبقه على أرض الواقع مدروس من الأساس، مش تجربة وخلاص.</p>
+      </div>
+    </div>
   </section>
 
   <section class="sec reveal" id="services">
