@@ -585,6 +585,65 @@ h2{color:var(--cream)}
 ::selection{background:rgba(216,177,92,.30);color:#FFF9EC}
 .scrollbar-top{background:linear-gradient(90deg,var(--gold),var(--gold-hi))}
 
+/* =====================================================================
+   Layout pass (his red marks): tighter vertical rhythm, wider columns,
+   no empty space left under the services grid. Colours and copy untouched.
+   ===================================================================== */
+
+/* ---------- tighter vertical rhythm ---------- */
+section{padding:88px 24px}
+.hero{padding:56px 24px 72px}
+.sub{margin-bottom:44px}
+.ticker{margin-bottom:36px}
+.plan-grid{margin-bottom:44px}
+.nums{margin:36px 0 0}
+.case2{margin-top:60px;padding-top:52px}
+.case2 .case-head{margin-bottom:30px}
+.sample-note{margin-top:20px}
+.svc-hero{padding:120px 24px 72px}
+.svc-body{padding:76px 24px 88px}
+.svc-body h2.sec{margin-top:64px}
+.svc-result{margin-top:56px}
+footer{padding:52px 24px 28px}
+footer .copy{margin-top:24px}
+
+/* ---------- services: no blank slot left in the grid ---------- */
+.grid{grid-template-columns:repeat(4,1fr)}
+@media (min-width:1101px){
+  .grid>.card:nth-child(9),.grid>.card:nth-child(10){grid-column:span 2}
+}
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+
+/* ---------- stage cards: two wide columns instead of three ---------- */
+@media (max-width:1200px){
+  .case2 .weeks{grid-template-columns:repeat(2,1fr);gap:20px}
+  .case2 .weeks .week:nth-child(3){grid-column:1/-1}
+}
+@media (max-width:620px){
+  .case2 .weeks{grid-template-columns:1fr}
+  .case2 .weeks .week:nth-child(3){grid-column:auto}
+}
+
+/* ---------- keep the tighter rhythm on small screens ---------- */
+@media (max-width:900px){
+  section{padding:68px 22px}
+  .hero{padding:48px 20px 60px}
+  .case2{margin-top:44px;padding-top:40px}
+  .svc-hero{padding:100px 20px 60px}
+  .svc-body{padding:60px 20px 72px}
+}
+@media (max-width:560px){
+  section{padding:54px 20px}
+  .hero{padding:44px 18px 54px}
+  .case2{margin-top:36px;padding-top:32px}
+  .sub{margin-bottom:34px}
+}
+
 </style>
 </head>
 <body>
