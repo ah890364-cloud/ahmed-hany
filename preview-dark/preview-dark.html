@@ -620,10 +620,8 @@ footer .copy{margin-top:24px}
 }
 
 /* ---------- stage cards: two wide columns instead of three ---------- */
-@media (max-width:1200px){
-  .case2 .weeks{grid-template-columns:repeat(2,1fr);gap:20px}
-  .case2 .weeks .week:nth-child(3){grid-column:1/-1}
-}
+.case2 .weeks{grid-template-columns:repeat(2,1fr);gap:20px}
+.case2 .weeks .week:nth-child(3){grid-column:1/-1}
 @media (max-width:620px){
   .case2 .weeks{grid-template-columns:1fr}
   .case2 .weeks .week:nth-child(3){grid-column:auto}
