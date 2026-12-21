@@ -293,7 +293,13 @@ h1{line-height:1.45}
 .svc-hero h1{line-height:1.4}
 /* the taller line box adds ~55px, which pushed the two hero buttons just under the
    fold on a short laptop window; give the hero its room back there and nowhere else */
-@media (min-width:901px) and (max-height:900px){.hero{padding-top:112px;padding-bottom:0;min-height:0}.hero-grid{align-items:start}.hero h1{font-size:clamp(44px,6.45vw,82px);line-height:1.4}}
+@media (min-width:901px){.hero{padding-top:134px}}
+@media (min-width:901px) and (max-height:900px){.hero{padding-top:126px;padding-bottom:0;min-height:0}.hero-grid{align-items:start}.hero h1{font-size:clamp(44px,6.45vw,82px);line-height:1.4}}
+
+header .brand-mark{width:112px;height:112px;margin:0 0 -14px;animation:crestFloat 5s ease-in-out infinite}
+@media (max-width:560px){header .brand-mark{width:88px;height:88px;margin:0 0 -10px}}
+@keyframes crestFloat{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){header .brand-mark{animation:none}}
 
 </style>
 </head>
