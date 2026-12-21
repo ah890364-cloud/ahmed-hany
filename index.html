@@ -529,6 +529,44 @@ header.scrolled{background:rgba(30,4,11,.96);box-shadow:0 18px 40px -30px #000}
 }
 
 </style>
+
+<style>
+/* ---- services: 4 groups + one umbrella service (client's new structure) ---- */
+.services .card.svc-umbrella{display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  border-color:rgba(201,162,74,.5);padding:28px 32px;margin-bottom:26px}
+.services .card.svc-umbrella .ico{margin:0;flex:none}
+.services .card.svc-umbrella .txt{flex:1 1 460px;min-width:0}
+.services .card.svc-umbrella h3{font-size:26px;margin-bottom:6px}
+.services .card.svc-umbrella p{font-size:18px;color:var(--muted);margin:0}
+.svc-umbrella .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--wine-mid);
+  border:1px solid var(--gold);padding:4px 12px;border-radius:30px;margin-bottom:10px}
+.svc-groups{grid-template-columns:repeat(2,1fr);gap:26px}
+.card.svc-group h3{margin-bottom:4px}
+.card .svc-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.card .svc-list li{position:relative;padding-inline-start:20px;font-size:17px;line-height:1.7;color:var(--ink)}
+.card .svc-list li::before{content:"";position:absolute;inset-inline-start:0;top:.66em;width:8px;height:8px;
+  border-radius:50%;border:1px solid var(--gold);background:rgba(201,162,74,.18)}
+.card .svc-list a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(201,162,74,.55);transition:border-color .3s}
+.card .svc-list a:hover{border-bottom:1px solid rgba(201,162,74,.85)}
+@media (max-width:900px){.svc-groups{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .services .card.svc-umbrella{padding:22px 20px;gap:18px}
+  .services .card.svc-umbrella h3{font-size:22px}
+  .services .card.svc-umbrella p{font-size:16.5px}
+  .card .svc-list li{font-size:16px}
+}
+
+/* ---- ATS: small standalone service at the end of the page ---- */
+.ats-mini{background:var(--wine-deep);color:var(--cream);padding:40px 24px 48px}
+.ats-mini .wrap{display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;
+  border-top:1px solid rgba(235,207,132,.18);padding-top:34px}
+.ats-mini .txt{flex:1 1 460px;min-width:0}
+.ats-mini .lbl{display:block;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--gold);margin-bottom:8px}
+.ats-mini h3{font-size:22px;color:var(--gold-hi);margin:0 0 6px}
+.ats-mini p{font-size:16.5px;color:#E3D3C8;margin:0;max-width:680px}
+.ats-mini .btn{flex:none}
+@media (max-width:560px){.ats-mini{padding:32px 20px 40px}.ats-mini h3{font-size:20px}.ats-mini p{font-size:15.5px}}
+</style>
 </head>
 <body>
   <div class="brandbanner">
@@ -606,147 +644,67 @@ header.scrolled{background:rgba(30,4,11,.96);box-shadow:0 18px 40px -30px #000}
     <div class="kicker reveal">خدماتنا</div>
     <h2 class="reveal">كل ما تحتاجه لتنمو بثبات</h2>
     <p class="sub reveal">من الاستراتيجية إلى التنفيذ، نغطي الجانب الرقمي لعلامتك والجانب العقاري لاستثمارك في مكان واحد.</p>
-    <div class="grid">
-     <article class="card reveal go in">
-      <div class="ico">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M3 17 L9 11 L13 15 L21 7"></path><path d="M15 7 H21 V13"></path>
-       </svg>
-      </div>
-      <h3>التسويق الرقمي</h3>
-      <p>استراتيجيات متكاملة تربط علامتك بجمهورك المستهدف عبر القنوات الرقمية المناسبة.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="50" cy="50" r="46"></circle><circle cx="50" cy="50" r="30"></circle>
-       </svg>
-      </div>
-     </article>
-     <article class="card reveal go in">
-      <div class="ico">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M4 12 L18 5 V19 L4 14Z"></path><path d="M7 14 L9 21"></path>
-       </svg>
-      </div>
-      <h3>الحملات الإعلانية</h3>
-      <p>تخطيط وإدارة الإعلانات المدفوعة بميزانية واضحة، وقياس دقيق لكل ريال تنفقه.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M10 90 L40 40 L60 60 L90 10"></path>
-       </svg>
-      </div>
-     </article>
-     <article class="card reveal go in">
-      <div class="ico">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M12 3 L21 8 L12 13 L3 8Z"></path><path d="M3 13 L12 18 L21 13"></path>
-       </svg>
-      </div>
-      <h3>الهوية البصرية</h3>
-      <p>شعار وألوان وخطوط تعبّر عن شخصيتك، ولوحة هوية تضمن حضورًا متسقًا في كل مكان.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M50 4 L96 50 L50 96 L4 50Z"></path>
-       </svg>
-      </div>
-     </article>
-     <article class="card reveal go in">
-      <div class="ico">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.3 10.8 L15.7 7.2 M8.3 13.2 L15.7 16.8"></path>
-       </svg>
-      </div>
-      <h3>إدارة التواصل الاجتماعي</h3>
-      <p>محتوى يومي مدروس وردود تبني الثقة، ومجتمع نشط يتفاعل مع علامتك باستمرار.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="20" cy="20" r="8"></circle><circle cx="80" cy="50" r="8"></circle><circle cx="30" cy="80" r="8"></circle>
-       </svg>
-      </div>
-     </article>
-     <article class="card reveal go in">
-      <div class="ico">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M3 21 V10 L12 3 L21 10 V21Z"></path><path d="M9 21 V14 H15 V21"></path>
-       </svg>
-      </div>
-      <h3>الاستثمار العقاري</h3>
-      <p>دراسة الفرص العقارية وتقييمها، ومرافقتك من اختيار الوحدة أو الأرض حتى التملك.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <rect x="10" y="10" width="80" height="80"></rect><rect x="30" y="30" width="40" height="40"></rect>
-       </svg>
-      </div>
-     </article>
-     <article class="card reveal go in">
-      <div class="ico">
-       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M4 20 V4"></path><path d="M4 20 H20"></path><path d="M8 16 L12 11 L15 13 L20 7"></path>
-       </svg>
-      </div>
-      <h3>الاستشارات الاستثمارية</h3>
-      <p>تحليل للسوق وجدوى مالية واضحة، لتتخذ قرارك بمعلومة لا بتخمين.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M10 50 Q50 0 90 50 Q50 100 10 50Z"></path>
-       </svg>
-      </div>
-     </article>
-     <article class="card reveal go in">
+    <article class="card svc-umbrella reveal">
       <div class="ico">
        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
         <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9 H21 M8 4 V2 M16 4 V2"></path><path d="M7 14 L10 16 L17 12"></path>
        </svg>
       </div>
-      <h3>إدارة المشروعات التسويقية</h3>
-      <p>نخطط للمشروع من أوله: مراحل واضحة، ومواعيد، ومسؤوليات، ومتابعة أسبوعية حتى تتحقق الأهداف.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <rect x="10" y="10" width="30" height="80"></rect><rect x="45" y="30" width="30" height="60"></rect><rect x="80" y="50" width="10" height="40"></rect>
-       </svg>
+      <div class="txt">
+       <span class="tag">خدمة شاملة</span>
+       <h3>إدارة المشروعات التسويقية</h3>
+       <p>ناخد المشروع من أوله لآخره، ونشرف على باقي الخدمات لحد ما الهدف يتحقق.</p>
       </div>
      </article>
-     <article class="card reveal go in">
+     <div class="grid svc-groups">
+     <article class="card reveal svc-group">
       <div class="ico">
        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <circle cx="11" cy="11" r="7"></circle><path d="M16 16 L21 21"></path><path d="M8 13 L11 9 L14 12"></path>
+        <path d="M3 17 L9 11 L13 15 L21 7"></path><path d="M15 7 H21 V13"></path>
        </svg>
       </div>
-      <h3>تحليل السوق والمنافسين</h3>
-      <p>دراسة الطلب والاتجاهات ومنافسيك، لنعرف أين تقف وأين تتميز قبل أن تنفق ريالًا واحدًا.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="45" cy="45" r="30"></circle><path d="M68 68 L90 90"></path>
-       </svg>
-      </div>
+      <h3>التسويق والإعلان</h3>
+      <ul class="svc-list">
+       <li><a href="#/digital">استراتيجية تسويق رقمي</a></li>
+       <li><a href="#/campaigns">حملات إعلانية ممولة واستهداف</a></li>
+       <li><a href="#/market">تحليل السوق والمنافسين</a></li>
+      </ul>
      </article>
-
-     <article class="card reveal go in">
+     <article class="card reveal svc-group">
+      <div class="ico">
+       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 3 L21 8 L12 13 L3 8Z"></path><path d="M3 13 L12 18 L21 13"></path>
+       </svg>
+      </div>
+      <h3>الهوية والمحتوى</h3>
+      <ul class="svc-list">
+       <li><a href="#/identity">الهوية البصرية (شعار وألوان وخطوط)</a></li>
+       <li><a href="#/social">إدارة السوشيال ميديا والمحتوى</a></li>
+      </ul>
+     </article>
+     <article class="card reveal svc-group">
       <div class="ico">
        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
         <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9 H21"></path><path d="M6 12 H10 M6 15 H13"></path><path d="M17 13 L19 18 L15.5 17 L13 21"></path>
        </svg>
       </div>
-      <h3>تصميم وتطوير المواقع</h3>
-      <p>مواقع تعريفية ومتاجر بسيطة، بالدومين والاستضافة، وبتصميم سريع يشتغل على الموبايل.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <rect x="8" y="14" width="84" height="72" rx="6"></rect><path d="M8 34 H92"></path><path d="M20 48 H56 M20 62 H44"></path>
-       </svg>
-      </div>
+      <h3>الموقع والحضور الرقمي</h3>
+      <ul class="svc-list">
+       <li><a href="#/web">تصميم وتطوير المواقع والمتاجر</a></li>
+       <li><a href="#/web">الدومين والاستضافة</a></li>
+      </ul>
      </article>
-     <article class="card reveal go in">
+     <article class="card reveal svc-group">
       <div class="ico">
        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M6 3 H14 L19 8 V21 H6Z"></path><path d="M14 3 V8 H19"></path><path d="M9 13 H16 M9 17 H13"></path>
+        <path d="M3 21 V10 L12 3 L21 10 V21Z"></path><path d="M9 21 V14 H15 V21"></path>
        </svg>
       </div>
-      <h3>سيرة ذاتية متوافقة مع ATS</h3>
-      <p>سيرة ذاتية بتنسيق وكلمات مفتاحية تفهمها أنظمة فلترة الشركات، وبتعرض خبرتك بترتيب واضح.</p>
-      <div class="spark">
-       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M20 8 H62 L80 26 V92 H20Z"></path><path d="M62 8 V26 H80"></path><path d="M32 46 H68 M32 60 H58 M32 74 H64"></path>
-       </svg>
-      </div>
+      <h3>العقار والاستثمار</h3>
+      <ul class="svc-list">
+       <li><a href="#/real-estate">استثمار عقاري واختيار الوحدة</a></li>
+       <li><a href="#/consulting">استشارات استثمارية ودراسة جدوى</a></li>
+      </ul>
      </article>
     </div>
    </div>
@@ -1071,6 +1029,16 @@ header.scrolled{background:rgba(30,4,11,.96);box-shadow:0 18px 40px -30px #000}
      <label>الاسم<input type="text" name="name" required="" placeholder="اسمك الكامل"></label> <label>البريد الإلكتروني أو رقم الهاتف<input type="text" name="contact" required="" placeholder="للتواصل معك"></label> <label>الخدمة المطلوبة <select name="service"> <option>التسويق الرقمي</option> <option>الحملات الإعلانية</option> <option>الهوية البصرية</option> <option>إدارة التواصل الاجتماعي</option> <option>الاستثمار العقاري</option> <option>الاستشارات الاستثمارية</option> <option>إدارة المشروعات التسويقية</option> <option>تحليل السوق والمنافسين</option> <option>تصميم وتطوير المواقع</option> <option>سيرة ذاتية متوافقة مع ATS</option> </select> </label> <label>تفاصيل مختصرة<textarea name="message" placeholder="ماذا تريد أن تحقق؟"></textarea></label> <button type="submit">أرسل الطلب</button>
      <p class="thanks" id="thanks">شكرًا لك، استلمنا طلبك وسنتواصل معك قريبًا.</p>
     </form>
+   </div>
+  </section>
+    <section class="ats-mini" id="ats">
+   <div class="wrap">
+    <div class="txt">
+     <span class="lbl">خدمة إضافية</span>
+     <h3>سيرة ذاتية متوافقة مع ATS</h3>
+     <p>سيرة ذاتية بتنسيق وكلمات مفتاحية تفهمها أنظمة فلترة الشركات، وبتعرض خبرتك بترتيب واضح.</p>
+    </div>
+    <a class="btn btn-ghost" href="#/ats-cv">تفاصيل الخدمة ←</a>
    </div>
   </section>
   <main id="svc-view" style="display: none;"></main>
