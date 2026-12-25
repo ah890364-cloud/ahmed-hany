@@ -1308,6 +1308,14 @@ footer{border-top:2px solid rgba(201,162,74,.38)}
    </div>
   </section>
   <!-- ===== أعمالي: معرض 3D ===== -->
+  <noscript><style>
+#aamali .wh-stage{height:auto!important;overflow:visible}
+#aamali .wh-viewport{position:static!important;mask-image:none!important;-webkit-mask-image:none!important}
+#aamali .wh-track{position:static!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:0;margin:0}
+#aamali .wh-slide{position:static!important;width:auto!important;transform:none!important;opacity:1!important}
+#aamali .wh-col,#aamali .wh-base,#aamali .wh-ctl{display:none!important}
+#aamali .wh-slide .wh-meta{opacity:1!important}
+</style></noscript>
   <section class="wh" id="aamali" aria-labelledby="wh-title">
    <div class="wh-glow" aria-hidden="true"></div>
    <div class="wh-wrap">
@@ -1462,14 +1470,14 @@ footer{border-top:2px solid rgba(201,162,74,.38)}
       a=((a%360)+540)%360-180;
       var rad=a*Math.PI/180,
           z=r*Math.cos(rad),
-          x=r*Math.sin(rad),
+          x=-r*Math.sin(rad),
           sc=(persp-r)/(persp-z);
       if(sc<0.34) sc=0.34;
       var op=1-0.42*Math.min(1,Math.abs(a)/(step*1.15));
       if(Math.abs(a)>118) op=0;
       if(mobile&&Math.abs(a)>96) op=0;
       var s=slides[k];
-      s.style.transform='translate(-50%,-50%) translateX('+(x*sc).toFixed(1)+'px) scale('+sc.toFixed(3)+') perspective('+persp+'px) rotateY('+(-a*0.85).toFixed(2)+'deg)';
+      s.style.transform='translate(-50%,-50%) translateX('+(x*sc).toFixed(1)+'px) scale('+sc.toFixed(3)+') perspective('+persp+'px) rotateY('+(a*0.85).toFixed(2)+'deg)';
       s.style.zIndex=String(400-Math.round(Math.abs(a)));
       s.style.opacity=op.toFixed(2);
       s.style.pointerEvents=op<0.06?'none':'auto';
@@ -1527,8 +1535,8 @@ footer{border-top:2px solid rgba(201,162,74,.38)}
         dt=Math.max(1,now-lastT),
         dx=e.clientX-lastX;
     moved+=Math.abs(dx);
-    rot-=dx*degPerPx;
-    vel=(-dx*degPerPx)/dt;
+    rot+=dx*degPerPx;
+    vel=(dx*degPerPx)/dt;
     lastX=e.clientX; lastT=now;
   });
   function endDrag(){
@@ -1555,8 +1563,8 @@ footer{border-top:2px solid rgba(201,162,74,.38)}
   root.addEventListener('focusin',function(){ auto=false; });
   root.addEventListener('focusout',function(){ userHold(); });
 
-  if(prevBtn) prevBtn.addEventListener('click',function(){ goTo(cur+1); userHold(); });
-  if(nextBtn) nextBtn.addEventListener('click',function(){ goTo(cur-1); userHold(); });
+  if(prevBtn) prevBtn.addEventListener('click',function(){ goTo(cur-1); userHold(); });
+  if(nextBtn) nextBtn.addEventListener('click',function(){ goTo(cur+1); userHold(); });
   vp.addEventListener('keydown',function(e){
     if(e.key==='ArrowLeft'){ goTo(cur+1); userHold(); e.preventDefault(); }
     else if(e.key==='ArrowRight'){ goTo(cur-1); userHold(); e.preventDefault(); }
