@@ -743,6 +743,110 @@ footer{border-top:2px solid rgba(201,162,74,.38)}
 }
 @media (prefers-reduced-motion:reduce){.cosmos .ar{animation:none!important}}
 </style>
+<style>
+/* ===== أعمالي: معرض 3D هولوغرام ===== */
+#aamali.wh{position:relative;overflow:hidden;padding:88px 0 76px;
+  background:radial-gradient(88% 62% at 50% 4%,#123049 0%,#0b2033 46%,#06131f 100%);
+  color:#dceefb;isolation:isolate}
+#aamali.wh *{box-sizing:border-box}
+#aamali .wh-glow{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(52% 40% at 50% 56%,rgba(79,208,255,.13),transparent 72%)}
+#aamali .wh-wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 22px}
+#aamali .wh-kicker{display:flex;justify-content:center;align-items:center;gap:14px;margin:0;
+  font-size:16px;letter-spacing:.02em;color:#a8e6ff;text-align:center}
+#aamali .wh-kicker::before,#aamali .wh-kicker::after{content:"";width:26px;height:1px;background:currentColor;opacity:.55}
+#aamali .wh-title{font-family:"Amiri",serif;font-size:clamp(30px,4.4vw,52px);line-height:1.35;
+  color:#f3fbff;text-align:center;margin:12px 0 0;font-weight:700}
+#aamali .wh-title::after{content:"";display:block;width:64px;height:1px;margin:18px auto 0;
+  background:linear-gradient(90deg,transparent,rgba(126,222,255,.9),transparent)}
+#aamali .wh-sub{max-width:640px;margin:14px auto 34px;text-align:center;color:#a6c4d8;
+  font-size:clamp(16px,1.2vw,19px);line-height:1.8}
+
+#aamali .wh-stage{position:relative;overflow:hidden}
+/* عمود الضوء: متصل من أول الستيدج لآخره */
+#aamali .wh-col{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:min(94%,700px);height:100%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(79,208,255,0) 0%,rgba(79,208,255,.02) 14%,rgba(79,208,255,.07) 34%,rgba(79,208,255,.12) 62%,rgba(79,208,255,.20) 88%,rgba(79,208,255,.26) 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);
+  mask-composite:intersect}
+#aamali .wh-col span{position:absolute;top:0;bottom:0;width:1.5px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(190,240,255,0) 0%,rgba(190,240,255,.20) 22%,rgba(190,240,255,.46) 62%,rgba(190,240,255,.62) 92%,rgba(190,240,255,.34) 100%);
+  box-shadow:0 0 14px rgba(79,208,255,.45);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 100%)}
+#aamali .wh-col span:first-of-type{left:11%}
+#aamali .wh-col span:last-of-type{right:11%}
+/* القاعدة المدوّرة اللي بتنور */
+#aamali .wh-base{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);
+  width:min(76%,560px);height:62px;z-index:1;pointer-events:none}
+#aamali .wh-base::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(79,208,255,.45),rgba(79,208,255,.16) 52%,transparent 100%)}
+#aamali .wh-base::after{content:"";position:absolute;left:3%;right:3%;top:34%;height:62%;border-radius:50%;
+  border:2px solid rgba(150,235,255,.72);
+  box-shadow:0 0 26px rgba(79,208,255,.6),0 0 58px rgba(79,208,255,.32),inset 0 0 22px rgba(79,208,255,.42)}
+#aamali .wh-base span{position:absolute;left:22%;right:22%;top:48%;height:30%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(235,250,255,.88),rgba(120,215,255,.42) 66%,transparent 100%)}
+
+#aamali .wh-viewport{position:absolute;inset:0;z-index:2;
+  touch-action:pan-y;cursor:grab;outline-offset:4px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+#aamali .wh-viewport.is-drag{cursor:grabbing}
+#aamali .wh-viewport:focus-visible{outline:2px solid #6fd8ff}
+#aamali .wh-track{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+#aamali .wh-slide{position:absolute;left:50%;top:50%;margin:0;padding:0;list-style:none;
+  will-change:transform,opacity;backface-visibility:hidden}
+#aamali .wh-card{display:block;text-decoration:none;color:inherit;
+  animation:wh-float 7.5s ease-in-out infinite}
+#aamali .wh-slide:nth-child(2n) .wh-card{animation-duration:8.8s;animation-delay:-1.7s}
+#aamali .wh-slide:nth-child(3n) .wh-card{animation-duration:9.8s;animation-delay:-3.3s}
+@keyframes wh-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+#aamali .wh-shot{position:relative;display:block;overflow:hidden;border-radius:14px;background:#0a2233;
+  aspect-ratio:3 / 2;
+  box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 1px rgba(130,220,255,.38),0 0 30px rgba(79,208,255,.24)}
+#aamali .wh-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,19,31,0) 62%,rgba(6,19,31,.55) 100%)}
+#aamali .wh-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#aamali .wh-meta{display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:9px 4px 2px;text-align:center;line-height:1.45}
+#aamali .wh-meta b{font-size:clamp(15px,1.05vw,18px);font-weight:700;color:#f3fbff;
+  display:flex;align-items:center;gap:6px;justify-content:center}
+#aamali .wh-meta b i{font-style:normal;font-size:.78em;color:#8fe4ff;opacity:.9}
+#aamali .wh-meta span{font-size:clamp(12px,.85vw,13.5px);color:#9fc4dc}
+
+#aamali .wh-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+#aamali .wh-btn{display:flex;width:44px;height:44px;flex:0 0 auto;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid rgba(140,220,255,.35);background:rgba(8,26,40,.72);color:#bfe9ff;
+  cursor:pointer;box-shadow:0 0 16px rgba(79,208,255,.2);transition:background .2s,box-shadow .2s}
+#aamali .wh-btn:hover{background:rgba(79,208,255,.2);box-shadow:0 0 22px rgba(79,208,255,.45)}
+#aamali .wh-btn:focus-visible{outline:2px solid #6fd8ff;outline-offset:2px}
+#aamali .wh-btn svg{width:18px;height:18px}
+#aamali .wh-dots{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#aamali .wh-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;
+  background:rgba(160,210,240,.34);cursor:pointer;transition:width .25s,background .25s,box-shadow .25s}
+#aamali .wh-dots button[aria-current="true"]{width:26px;background:#4fd0ff;box-shadow:0 0 12px rgba(79,208,255,.8)}
+#aamali .wh-dots button:focus-visible{outline:2px solid #6fd8ff;outline-offset:3px}
+
+@media (max-width:760px){
+  #aamali .wh-slide:not(.is-front) .wh-meta{opacity:0;transition:opacity .3s}
+  #aamali .wh-slide.is-front .wh-meta{opacity:1;transition:opacity .3s}
+  #aamali.wh{padding:64px 0 58px}
+  #aamali .wh-wrap{padding:0 16px}
+  #aamali .wh-sub{margin-bottom:22px}
+  #aamali .wh-ctl{gap:10px;margin-top:2px}
+  #aamali .wh-btn{width:38px;height:38px}
+  #aamali .wh-base{height:54px;bottom:-2px;width:min(72%,420px)}
+  #aamali .wh-dots{gap:6px}
+  #aamali .wh-dots button{width:8px;height:8px}
+  #aamali .wh-dots button[aria-current="true"]{width:20px}
+}
+@media (prefers-reduced-motion: reduce){
+  #aamali .wh-card{animation:none}
+}
+</style>
 </head>
 <body>
 <div class="cosmos" aria-hidden="true">
@@ -1203,6 +1307,278 @@ footer{border-top:2px solid rgba(201,162,74,.38)}
     </div>
    </div>
   </section>
+  <!-- ===== أعمالي: معرض 3D ===== -->
+  <section class="wh" id="aamali" aria-labelledby="wh-title">
+   <div class="wh-glow" aria-hidden="true"></div>
+   <div class="wh-wrap">
+    <p class="wh-kicker">أعمالي</p>
+    <h2 class="wh-title" id="wh-title">مواقع عملتها — شوفها بنفسك</h2>
+    <p class="wh-sub">دوس على أي موقع يفتح في تاب جديد. اسحب الدايرة بإيدك، أو استخدم الأسهم والنقاط.</p>
+    <div class="wh-slider" data-wh>
+     <div class="wh-stage">
+      <div class="wh-col" aria-hidden="true"><span></span><span></span></div>
+      <div class="wh-base" aria-hidden="true"><span></span></div>
+      <div class="wh-viewport" tabindex="0" role="group" aria-roledescription="carousel" aria-label="معرض أعمالي — 9 مواقع">
+       <ul class="wh-track">
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/markaz-alforsa/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/markaz.webp" alt="الصفحة الرئيسية لموقع مركز الفرصة الطبي" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>مركز الفرصة <i aria-hidden="true">↗</i></b><span>مركز طبي نفسي وتأهيل</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/mazal/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/mazal.webp" alt="الصفحة الرئيسية لمتجر MAZAL للأزياء النسائية" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>MAZAL <i aria-hidden="true">↗</i></b><span>متجر أزياء نسائية</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/store-demo/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/toota-kids.webp" alt="الصفحة الرئيسية لمتجر توتة كيدز لملابس الأطفال" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>توتة كيدز <i aria-hidden="true">↗</i></b><span>متجر ملابس أطفال</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/kids-store/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/kids-store.webp" alt="الصفحة الرئيسية لمتجر كيدز ستور" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>كيدز ستور <i aria-hidden="true">↗</i></b><span>متجر أطفال</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/mk-brand/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/mk-brand.webp" alt="الصفحة الرئيسية لبراند MK خامات وتقفيل" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>MK خامات وتقفيل <i aria-hidden="true">↗</i></b><span>شتوي ٢٠٢٧</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/tabarak/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/mk-shmela.webp" alt="صفحة منتجات بلوفر شاميلا وأطقم كوارتر زيب من MK" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>MK بلوفر شاميلا <i aria-hidden="true">↗</i></b><span>شتوي ٢٠٢٧</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/tabarak-factory/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/miro-lian.webp" alt="الصفحة الرئيسية لمحل Miro & Lian لألعاب الأطفال" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>Miro & Lian <i aria-hidden="true">↗</i></b><span>محل لعب أطفال</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/pharmacy-demo/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/pharmacy.webp" alt="الصفحة الرئيسية لصيدليات د. وائل حافظ" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>صيدليات د. وائل حافظ <i aria-hidden="true">↗</i></b><span>صيدلية</span></span>
+              </a>
+            </li>
+            <li class="wh-slide">
+              <a class="wh-card" href="https://ah890364-cloud.github.io/project-demo/" target="_blank" rel="noopener">
+                <span class="wh-shot"><img src="assets/work/palm-compound.webp" alt="الصفحة الرئيسية لمشروع كمبوند النخيل بالعاصمة الإدارية" width="1200" height="800" loading="lazy" decoding="async"></span>
+                <span class="wh-meta"><b>كمبوند النخيل <i aria-hidden="true">↗</i></b><span>العاصمة الإدارية</span></span>
+              </a>
+            </li>
+       </ul>
+      </div>
+     </div>
+     <div class="wh-ctl">
+      <button class="wh-btn wh-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="wh-dots" aria-label="اختيار موقع"></div>
+      <button class="wh-btn wh-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <script>
+(function(){
+  var root=document.querySelector('[data-wh]');
+  if(!root) return;
+  var stage=root.querySelector('.wh-stage'),
+      vp=root.querySelector('.wh-viewport'),
+      track=root.querySelector('.wh-track'),
+      slides=[].slice.call(track.children),
+      dotsBox=root.querySelector('.wh-dots'),
+      prevBtn=root.querySelector('.wh-prev'),
+      nextBtn=root.querySelector('.wh-next'),
+      n=slides.length;
+  if(!n) return;
+
+  var wide=window.matchMedia('(min-width:760px)'),
+      reduceQ=window.matchMedia('(prefers-reduced-motion: reduce)'),
+      PH='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  var step=360/n,
+      rot=0, target=null, dragging=false,
+      r=240, baseW=240, degPerPx=0.3,
+      cur=-1, visible=true, auto=true, idleTimer=null,
+      lastX=0, lastT=0, vel=0, lastFrame=0, moved=0;
+
+  slides.forEach(function(_,k){
+    var b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label','الموقع '+(k+1)+' من '+n);
+    b.addEventListener('click',function(){ goTo(k); userHold(); });
+    dotsBox.appendChild(b);
+  });
+
+  function realSrc(im){ return im.getAttribute('data-src')||im.getAttribute('src')||''; }
+  if(!wide.matches){
+    slides.forEach(function(s){
+      var im=s.querySelector('img');
+      if(im&&im.getAttribute('src')){ im.setAttribute('data-src',im.getAttribute('src')); im.setAttribute('src',PH); }
+    });
+  }
+  function load(im){
+    var src=im.getAttribute('data-src');
+    if(src&&im.getAttribute('src')!==src) im.setAttribute('src',src);
+  }
+  function ensure(c){
+    var lim=wide.matches?n:1;
+    slides.forEach(function(s,k){
+      var d=Math.abs(((k-c)%n+n)%n); d=Math.min(d,n-d);
+      var im=s.querySelector('img');
+      if(im&&d<=lim) load(im);
+    });
+  }
+
+  var persp=1200, cardH=300;
+
+  function layout(){
+    var stageW=vp.clientWidth||stage.clientWidth||340,
+        mobile=!wide.matches;
+    baseW=Math.round(mobile?Math.min(stageW*0.64,232):Math.min(stageW*0.34,352));
+    r=Math.round(baseW*(mobile?1.14:1.46));
+    persp=Math.round(r*(mobile?2.5:3.0));
+    degPerPx=57.2958/r;
+    slides.forEach(function(s){ s.style.width=baseW+'px'; });
+    var m=slides[0].querySelector('.wh-meta'),
+        metaH=m?m.offsetHeight:52;
+    cardH=baseW*(2/3)+metaH;
+    stage.style.height=Math.round(cardH+(mobile?92:84))+'px';
+    render();
+  }
+
+  function render(){
+    var c=((Math.round(rot/step)%n)+n)%n,
+        mobile=!wide.matches;
+    for(var k=0;k<n;k++){
+      var a=k*step-rot;
+      a=((a%360)+540)%360-180;
+      var rad=a*Math.PI/180,
+          z=r*Math.cos(rad),
+          x=r*Math.sin(rad),
+          sc=(persp-r)/(persp-z);
+      if(sc<0.34) sc=0.34;
+      var op=1-0.42*Math.min(1,Math.abs(a)/(step*1.15));
+      if(Math.abs(a)>118) op=0;
+      if(mobile&&Math.abs(a)>96) op=0;
+      var s=slides[k];
+      s.style.transform='translate(-50%,-50%) translateX('+(x*sc).toFixed(1)+'px) scale('+sc.toFixed(3)+') perspective('+persp+'px) rotateY('+(-a*0.85).toFixed(2)+'deg)';
+      s.style.zIndex=String(400-Math.round(Math.abs(a)));
+      s.style.opacity=op.toFixed(2);
+      s.style.pointerEvents=op<0.06?'none':'auto';
+      var meta=s.querySelector('.wh-meta');
+      if(meta) meta.style.opacity=mobile?'':(1-0.45*Math.min(1,Math.abs(a)/(step*1.1))).toFixed(2);
+      if(k===c) s.classList.add('is-front'); else s.classList.remove('is-front');
+    }
+    if(c!==cur){
+      cur=c;
+      var ds=dotsBox.children;
+      for(var j=0;j<ds.length;j++){
+        if(j===c) ds[j].setAttribute('aria-current','true'); else ds[j].removeAttribute('aria-current');
+      }
+      ensure(c);
+    }
+  }
+
+  function goTo(k){
+    var base=k*step,
+        t=base+Math.round((rot-base)/360)*360;
+    if(reduceQ.matches){ target=null; rot=t; render(); return; }
+    target=t;
+  }
+  function userHold(){
+    auto=false;
+    if(idleTimer) clearTimeout(idleTimer);
+    idleTimer=setTimeout(function(){ auto=true; },6000);
+  }
+
+  function tick(ts){
+    var dt=lastFrame?Math.min(80,ts-lastFrame):16; lastFrame=ts;
+    if(dragging){ /* driven by pointer */ }
+    else if(target!==null){
+      rot+=(target-rot)*(1-Math.pow(0.02,dt/1000));
+      if(Math.abs(target-rot)<0.06){ rot=target; target=null; }
+    } else if(auto&&!reduceQ.matches&&visible&&!document.hidden){
+      rot+=5*(dt/1000);
+    }
+    if(Math.abs(rot)>1e6) rot%=360;
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  vp.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    dragging=true; target=null; auto=false; moved=0;
+    if(idleTimer){ clearTimeout(idleTimer); idleTimer=null; }
+    lastX=e.clientX; lastT=performance.now(); vel=0;
+    vp.classList.add('is-drag');
+    try{ vp.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  vp.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    var now=performance.now(),
+        dt=Math.max(1,now-lastT),
+        dx=e.clientX-lastX;
+    moved+=Math.abs(dx);
+    rot-=dx*degPerPx;
+    vel=(-dx*degPerPx)/dt;
+    lastX=e.clientX; lastT=now;
+  });
+  function endDrag(){
+    if(!dragging) return;
+    dragging=false;
+    vp.classList.remove('is-drag');
+    if(reduceQ.matches){ rot=Math.round(rot/step)*step; render(); userHold(); return; }
+    var proj=rot+vel*140;
+    target=Math.round(proj/step)*step;
+    userHold();
+  }
+  vp.addEventListener('pointerup',endDrag);
+  vp.addEventListener('pointercancel',endDrag);
+  vp.addEventListener('pointerleave',endDrag);
+
+  /* a drag must not open a site */
+  track.addEventListener('click',function(e){
+    if(moved>10){ e.preventDefault(); e.stopPropagation(); }
+    moved=0;
+  },true);
+
+  root.addEventListener('pointerenter',function(){ auto=false; });
+  root.addEventListener('pointerleave',function(){ if(!dragging) userHold(); });
+  root.addEventListener('focusin',function(){ auto=false; });
+  root.addEventListener('focusout',function(){ userHold(); });
+
+  if(prevBtn) prevBtn.addEventListener('click',function(){ goTo(cur+1); userHold(); });
+  if(nextBtn) nextBtn.addEventListener('click',function(){ goTo(cur-1); userHold(); });
+  vp.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ goTo(cur+1); userHold(); e.preventDefault(); }
+    else if(e.key==='ArrowRight'){ goTo(cur-1); userHold(); e.preventDefault(); }
+  });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ visible=en[0].isIntersecting; },{threshold:0.12}).observe(root);
+  }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) lastFrame=0; });
+
+  var rt=null;
+  window.addEventListener('resize',function(){
+    if(rt) clearTimeout(rt);
+    rt=setTimeout(function(){ layout(); ensure(cur<0?0:cur); },150);
+  });
+  if(wide.addEventListener) wide.addEventListener('change',function(){ layout(); });
+
+  layout();
+  ensure(0);
+  requestAnimationFrame(tick);
+})();
+</script>
   <!-- CONTACT -->
   <section class="contact" id="contact"><div class="flow-lines" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-40 620 C160 560 240 640 380 500 S620 400 760 460 S1000 300 1240 220"></path><path d="M-40 700 C140 680 260 720 420 600 S700 520 860 560 S1060 420 1240 380"></path><path d="M-40 460 C120 420 220 480 360 380 S640 280 800 320 S1020 180 1240 140"></path></svg></div>
    <div class="wrap">
